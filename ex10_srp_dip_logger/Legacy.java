@@ -11,3 +11,15 @@ class AuditLogger {
         System.out.println(msg); // also writes to console
     }
 }
+
+interface MessageFormatter {
+    String format(String msg);
+}
+
+class DefaultFormatter implements MessageFormatter {
+
+    @Override
+    public String format(String msg) {
+        return Instant.now() + " - " + msg + "\n";
+    }
+}
